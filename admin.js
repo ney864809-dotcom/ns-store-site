@@ -1,7 +1,7 @@
 // 1) Remplace ces deux valeurs par celles de ton projet Supabase.
 // Ne mets JAMAIS la clé "service_role" ici. Utilise uniquement la clé anon/publishable.
-const SUPABASE_URL = "COLLE_ICI_URL_SUPABASE";
-const SUPABASE_ANON_KEY = "COLLE_ICI_CLE_ANON_SUPABASE";
+const SUPABASE_URL = "https://nkgrumwzmpuvbebfycct.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Fkw2WaH7rFw4Aip7K7jmTg_Gr78SF-b";
 
 const loginView = document.getElementById("loginView");
 const adminView = document.getElementById("adminView");
