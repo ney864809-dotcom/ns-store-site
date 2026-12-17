@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>NS Store — Administration</title>
+  <style>
+    :root{--bg:#080d18;--panel:#101a2b;--panel2:#0c1422;--blue:#2588ff;--text:#f4f7ff;--muted:#91a1b9;--line:rgba(120,160,220,.16);--red:#e45d6b;--green:#4bd39a}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
+    button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:11px 15px;font-weight:700}
+    .primary{background:linear-gradient(100deg,#1673ed,#31aaff);color:white}.secondary{background:#1b2b43;color:#dce9ff;border:1px solid var(--line)}.danger{background:#49212b;color:#ffb5bd}
+    header{height:70px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b1220}
+    .logo{font-size:23px;font-weight:900}.logo span{color:var(--blue)}.muted{color:var(--muted)}
+    main{max-width:1180px;margin:35px auto;padding:0 20px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+    h1{font-size:29px;margin:0 0 7px}h2{font-size:19px;margin:0 0 18px}
+    .layout{display:grid;grid-template-columns:220px 1fr;gap:20px}.side,.panel,.login{background:var(--panel);border:1px solid var(--line);border-radius:13px}
+    .side{padding:12px;height:max-content}.tab{display:block;width:100%;text-align:left;background:transparent;color:var(--muted);margin:3px 0}.tab.active,.tab:hover{background:#17345a;color:white}
+    .panel{padding:22px;min-width:0}.section{display:none}.section.active{display:block}
+    .field{display:grid;gap:7px;margin-bottom:14px}.field label{color:#c8d6eb;font-size:13px}.field input,.field textarea,.field select{width:100%;background:var(--panel2);border:1px solid var(--line);color:white;border-radius:8px;padding:12px;outline:none}.field textarea{min-height:90px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:13px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+    .resource{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;margin:10px 0}.resource strong{display:block;margin-bottom:5px}.resource small{color:var(--muted)}
+    .notice{padding:12px 14px;border-radius:9px;background:#142b49;color:#b9d8ff;margin:12px 0;line-height:1.5}.error{background:#3a2028;color:#ffc1c8}.success{background:#143629;color:#a8f0cf}
+    .login{max-width:470px;margin:9vh auto;padding:30px;text-align:center}.login p{color:var(--muted);line-height:1.6}.login button{width:100%;margin-top:12px}
+    .hidden{display:none!important}.empty{color:var(--muted);padding:20px 0}
+    @media(max-width:720px){.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto}.tab{white-space:nowrap;width:auto}.row{grid-template-columns:1fr}main{margin:22px auto}.panel{padding:16px}}
+  </style>
+</head>
+<body>
+<header><a class="logo" href="/" style="color:inherit;text-decoration:none">NS <span>STORE</span> <small class="muted" style="font-size:12px">ADMIN</small></a><button id="logout" class="secondary hidden">Déconnexion</button></header>
+
+<section id="loginView" class="login">
+  <div class="logo">NS <span>STORE</span></div>
+  <h1 style="margin-top:20px">Administration</h1>
+  <p>Connecte-toi avec Discord. Seuls les comptes ajoutés à la liste des administrateurs pourront gérer la boutique.</p>
+  <button id="loginBtn" class="primary">Se connecter avec Discord</button>
+  <div id="loginMessage" class="notice hidden"></div>
+</section>
+
+<main id="adminView" class="hidden">
+  <div class="top"><div><h1>Panel administrateur</h1><div id="welcome" class="muted">Gestion de NS Store</div></div><span class="notice success">Accès administrateur vérifié</span></div>
+  <div class="layout">
+    <aside class="side">
+      <button class="tab active" data-tab="resources">Ressources</button>
+      <button class="tab" data-tab="settings">Apparence & contenu</button>
+    </aside>
+    <div class="panel">
+      <section id="resources" class="section active">
+        <h2>Gestion des ressources</h2>
+        <form id="resourceForm">
+          <input type="hidden" id="resourceId">
+          <div class="row">
+            <div class="field"><label for="title">Nom de la ressource</label><input id="title" required maxlength="90" placeholder="Ex. Advanced HUD"></div>
+            <div class="field"><label for="category">Catégorie</label><input id="category" maxlength="50" placeholder="Ex. Script, HUD, mapping"></div>
+          </div>
+          <div class="field"><label for="description">Description</label><textarea id="description" maxlength="500" required placeholder="Décris la ressource..."></textarea></div>
+          <div class="row">
+            <div class="field"><label for="type">Accès</label><select id="type"><option value="free">Gratuit</option><option value="vip">VIP</option></select></div>
+            <div class="field"><label for="image_url">URL de l'image (facultatif)</label><input id="image_url" type="url" placeholder="https://..."></div>
+          </div>
+          <div class="field"><label for="download_url">Lien de téléchargement (facultatif)</label><input id="download_url" type="url" placeholder="https://..."></div>
+          <div class="actions"><button class="primary" type="submit">Enregistrer la ressource</button><button class="secondary" type="button" id="resetForm">Effacer</button></div>
+        </form>
+        <div id="resourceMessage" class="notice hidden"></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:25px 0">
+        <h2>Ressources publiées</h2>
+        <div id="resourceList"><p class="empty">Chargement...</p></div>
+      </section>
+
+      <section id="settings" class="section">
+        <h2>Apparence et contenu</h2>
+        <p class="muted">Ces paramètres sont sauvegardés en base. Il faudra ensuite connecter la page publique à ces réglages pour les afficher sur la boutique.</p>
+        <form id="settingsForm">
+          <div class="field"><label for="store_name">Nom de la boutique</label><input id="store_name" maxlength="60" value="NS Store"></div>
+          <div class="field"><label for="hero_title">Titre principal</label><input id="hero_title" maxlength="120" value="Donne une autre dimension à ton serveur"></div>
+          <div class="field"><label for="hero_text">Texte d'accueil</label><textarea id="hero_text" maxlength="500">Découvre des scripts et ressources FiveM sélectionnés pour améliorer ton serveur.</textarea></div>
+          <div class="row">
+            <div class="field"><label for="accent_color">Couleur principale</label><input id="accent_color" type="color" value="#2588ff"></div>
+            <div class="field"><label for="discord_url">Lien du serveur Discord</label><input id="discord_url" type="url" placeholder="https://discord.gg/..."></div>
+          </div>
+          <button class="primary" type="submit">Enregistrer les paramètres</button>
+        </form>
+        <div id="settingsMessage" class="notice hidden"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./admin.js"></script>
+</body>
+</html>
